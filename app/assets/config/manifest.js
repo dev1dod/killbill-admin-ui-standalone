@@ -16,6 +16,8 @@
 //= link jquery-ui/autocomplete.css
 //= link kaui/kaui.css
 //= link kaui/logo.svg
+//= link algorent/logo.svg
+//= link algorent/favicon.svg
 //= link avatax_manifest.js
 //= link aviate_manifest.js
 //= link kanaui/kanaui.css
