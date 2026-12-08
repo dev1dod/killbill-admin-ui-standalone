@@ -6,7 +6,7 @@ FROM jruby:10.0.8.0-jdk21 AS build
 ENV JRUBY_OPTS="-J-Xmx1024M"
 
 RUN apt-get update \
- && apt-get install -y --no-install-recommends git \
+ && apt-get install -y --no-install-recommends git build-essential \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /src
@@ -27,12 +27,10 @@ COPY --from=build /src/killbill-admin-ui-standalone.war /usr/local/tomcat/webapp
 #   KILLBILL_URL          Kill Bill server URL
 #   KAUI_DB_ADAPTER       mysql2 (default), postgresql, sqlite3
 #   KAUI_DB_URL           JDBC URL of the Kaui database
-#   KAUI_DB_USERNAME / KAUI_DB_PASSWORD
+#   KAUI_DB_USERNAME / KAUI_DB_PASSWORD (app defaults to root/root)
 ENV KILLBILL_URL=http://killbill:8080 \
     KAUI_DB_ADAPTER=mysql2 \
     KAUI_DB_URL="jdbc:mysql://db:3306/kaui?useUnicode=true&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=UTC&allowPublicKeyRetrieval=true" \
-    KAUI_DB_USERNAME=root \
-    KAUI_DB_PASSWORD=root \
     RAILS_ENV=production
 
 EXPOSE 8080
