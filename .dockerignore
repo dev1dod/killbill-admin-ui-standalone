@@ -1,0 +1,14 @@
+.git
+.github
+.bundle
+vendor/bundle
+log/*
+tmp/*
+coverage
+*.war
+Gemfile.lock
+version.yml
+.env
+.env.*
+Dockerfile
+.dockerignore
